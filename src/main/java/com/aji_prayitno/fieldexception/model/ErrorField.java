@@ -4,6 +4,8 @@ public class ErrorField implements Field {
     private static final long serialVersionUID = 1L;
     private final Field parent;
     private final Class<?> clazz;
+    private final String javaFieldName;
+    private boolean isTransformed;
     private String fieldName;
     private final Integer index;
 
@@ -22,6 +24,8 @@ public class ErrorField implements Field {
     public ErrorField(Field parent, Class<?> clazz, String fieldName, Integer index) {
         this.parent = parent;
         this.clazz = clazz;
+        this.javaFieldName = fieldName;
+        this.isTransformed = false;
         this.fieldName = fieldName;
         this.index = index;
     }
@@ -37,6 +41,14 @@ public class ErrorField implements Field {
     }
 
     @Override
+    public String getJavaFieldName() {
+    	return javaFieldName;
+    }
+    @Override
+    public boolean isTransformed() {
+    	return isTransformed;
+    }
+    @Override
     public String getFieldName() {
         return fieldName;
     }
@@ -48,6 +60,7 @@ public class ErrorField implements Field {
 
     public void changeFieldName(String newName) {
         this.fieldName = newName;
+        this.isTransformed = true;
     }
 
     @Override

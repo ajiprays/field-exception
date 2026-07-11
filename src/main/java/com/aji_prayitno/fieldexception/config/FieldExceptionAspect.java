@@ -29,15 +29,13 @@ public class FieldExceptionAspect {
     }
 
     private void transformFieldRecursively(Field node) {
-        if (node == null) return;
-
-        if (node.getParent() != null) {
-            transformFieldRecursively(node.getParent());
-        }
-
-        if (node instanceof ErrorField concreteNode) {
-            String jsonName = fieldNameProvider.getField(concreteNode.getClazz(), concreteNode.getFieldName());
-            concreteNode.changeFieldName(jsonName);
+        Field parent = node;
+        while(parent != null && !parent.isTransformed()) {
+            if (parent instanceof ErrorField concreteNode) {
+                String jsonName = fieldNameProvider.getField(concreteNode.getClazz(), concreteNode.getJavaFieldName());
+                concreteNode.changeFieldName(jsonName);
+            }
+            parent = parent.getParent();
         }
     }
 }
